@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "next-themes";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,8 +24,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="bg-white text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+        <ThemeProvider attribute="class" defaultTheme="system">
+          <header className="mx-auto flex max-w-2xl justify-between p-6">
+            <a href="/" className="font-bold">
+              Sia
+            </a>
+            <nav className="flex gap-4">
+              <a href="/blog">Blog</a>
+              <a href="/about">About</a>
+              <ThemeToggle />
+            </nav>
+          </header>
+          {children}
+          <footer className="mx-auto max-w-2xl p-6 text-sm text-gray-500">
+            © 2026 Sia
+          </footer>
+        </ThemeProvider>
+      </body>
     </html>
   );
 }
